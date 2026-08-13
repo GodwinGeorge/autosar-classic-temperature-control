@@ -1,0 +1,84 @@
+//.arxml file for defineing the datatypes, Setting the internal boundaries include
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00046.xsd">
+    <AR-PACKAGES>
+       <AR-PACKAGE>
+        <SHORT-NAME>ImplementationDataTypes</SHORT-NAME>
+            <LONG-NAME>
+                <L-4 L"EN">AUTOSAR Platform types</L-4>
+            </LONG-NAME>
+            <ELEMENTS>
+                <IMPLEMENTATION-DATA-TYPE>
+                    <SHORT-NAME>boolean</SHORT-NAME>
+                    <CATEGORY>VALUE</CATEGORY>
+                    <SW-DATA-DEF-PROPS>
+                        <SW-DATA-DEF-PROPS-VARIANTS>
+                            <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                <BASE_TYPE-REF DEST="SW-BASE-TYPE">AUTOSAR_PlatformTypes/SwBaseTypes/boolean</BASE-TYPE-REF>
+                                <DATA-CONSTR-REF DEST"DATA-CONSTR">/AUTOSAR_PlatformTypes/DataConstraints/DataConstr_boolean</DATA-CONSTR-REF>
+                            </SW-DATA-DEF-PROPS-CONDITIONAL>
+                        </SW-DATA-DEF-PROPS-VARIANTS>
+                    </SW-DATA-DEF-PROPS>
+                </IMPLEMENTATION-DATA-TYPE>
+                <IMPLEMENTATION-DATA-TYPE>
+                    <SHORT-NAME>float32</SHORT-NAME>
+                    <CATEGORY>VALUE</CATEGORY>
+                    <SW-DATA-DEF-PROPS>
+                        <SW-DATA-DEF-PROPS-VARIANTS>
+                            <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                <BASE_TYPE-REF DEST="SW-BASE-TYPE">AUTOSAR_PlatformTypes/SwBaseTypes/float32</BASE-TYPE-REF>
+                                <DATA-CONSTR-REF DEST"DATA-CONSTR">/AUTOSAR_PlatformTypes/DataConstraints/DataConstr_float32</DATA-CONSTR-REF>
+                            </SW-DATA-DEF-PROPS-CONDITIONAL>
+                        </SW-DATA-DEF-PROPS-VARIANTS>
+                    </SW-DATA-DEF-PROPS>
+                </IMPLEMENTATION-DATA-TYPE>
+            /*Similarly all datatypes can be configured as needed*/
+            </ELEMENTS>
+       </AR-PACKAGE>
+       <AR-PACKAGE>
+            <SHORT-NAME>SwBaseTypes</SHORT-NAME>
+            <LONG-NAME>
+                <L-4 L"EN">AUTOSAR Platform Types</L-4>
+            </LONG-NAME>
+            <ELEMENTS>
+                <SW-BASE-TYPE>
+                    <SHORT-NAME>boolean</SHORT-NAME>
+                    <CATEGORY>FIXED_LENGTH</CATEGORY>
+                    <BASE-TYPE-SIZE>8</BASE-TYPE-SIZE>
+                    <BASE-TYPE-ENCODING>2C</BASE-TYPE-ENCODING>
+                </SW-BASE-TYPE>
+                <SW-BASE-TYPE>
+                    <SHORT-NAME>float32</SHORT-NAME>
+                    <CATEGORY>FIXED_LENGTH</CATEGORY>
+                    <BASE-TYPE-SIZE>32</BASE-TYPE-SIZE>
+                    <BASE-TYPE-ENCODING>IEEE754</BASE-TYPE-ENCODING>
+                </SW-BASE-TYPE>
+                //We can add all the other data types similarly
+            </ELEMENTS>
+       </AR-PACKAGE> 
+       <AR-PACKAGE>
+            <SHORT-NAME>DataConstraints</SHORT-NAME>
+            <LONG-NAME>
+                <L-4 L="EN">AUTOSAR Platform Types</L-4>
+            <LONG-NAME>
+            <ELEMENTS>
+                <DATA-CONSTR>
+                    <SHORT-NAME>DataConstr_uint8</SHORT-NAME>
+                    <DATA-CONSTR-RULES>
+                        <DATA-CONSTR-RULE>
+                            <PHYS-CONSTRS>
+                                <LOWER-LIMIT>0</LOWER-LIMIT>
+                                <UPPER-LIMIT>255</UPPER-LIMIT>
+                            </PHYS-CONSTRS>
+                            <INTERNAL-CONSTRS>
+                                <LOWER-LIMIT>0</LOWER-LIMIT>
+                                <UPPER-LIMIT>255</UPPER-LIMIT>
+                            </INTERNAL-CONSTRS>
+                        </DATA-CONSTR-RULE>
+                    </DATA-CONSTR-RULES>
+                </DATA-CONSTR>
+                //Similarly all the data types can be defined
+            </ELEMENTS>
+       </AR-PACKAGE>
+    </AR-PACKAGES>
+</AUTOSAR>

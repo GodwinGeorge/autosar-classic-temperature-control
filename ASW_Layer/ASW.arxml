@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00046.xsd">
+	<AR-PACKAGES>
+        <AR-PACKAGE>
+            <SHORT-NAME>SWComponent</SHORT-NAME>
+            <ELEMENTS>
+                <APPLICATION-SW-COMPONENT-TYPE>
+                    <SHORT-NAME>TempControlSWC</SHORT-NAME>
+                    <PORTS>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>RP_Temperature</SHORT-NAME>
+                            <REQUIRED_INTERFACE_TREF DEST="SENDER-RECEIVER-INTERFACE">/interface/I_Temperature</REQUIRED_INTERFACE_TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>RP_StartMotor</SHORT-NAME>
+                            <REQUIRED_INTERFACE_TREF DEST="CLIENT-SERVER-INTERFACE">/interface/I_StartMotor</REQUIRED_INTERFACE_TREF>
+                        </R-PORT-PROTOTYPE>
+                        <R-PORT-PROTOTYPE>
+                            <SHORT-NAME>RP_StopMotor</SHORT-NAME>
+                            <REQUIRED_INTERFACE_TREF DEST="CLIENT-SERVER-INTERFACE">/interface/I_StopMotor</REQUIRED_INTERFACE_TREF>
+                        </R-PORT-PROTOTYPE>
+                    </PORTS>
+                    <INTERNAL-BEHAVIORS>
+                        <SWC-INTERNAL-BEHAVIOR>
+                            <SHORT-NAME>IB_SWC</SHORT-NAME>
+                            <EVENTS>
+                                <TIMING-EVENT>
+                                    <SHORT-NAME>TE_10ms</SHORT-NAME>
+                                    <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/SWComponent/TempControlSWC/IB_SWC/TemperatureControl</START-ON-EVENT-REF>
+                                    <PERIOD>0.01</PERIOD>
+                                </TIMING-EVENT>
+                            </EVENTS>
+                            <RUNNABLES>
+                                <RUNNABLE-ENTITY>
+                                    <SHORT-NAME>TempControlSWC</SHORT-NAME>
+                                    <DATA-RECEIVE-POINT-BY-ARGUMENTS>
+                                        <VARIABLE-ACCESS>
+                                            <SHORT-NAME>VA_TEMP</SHORT-NAME>
+                                            <ACCESSED-VARIABLE>
+                                                <AUTOSAR-VARIABLE-IREF>
+                                                <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/SWComponent/TemperatureControl/RP_Temperature</PORT-PROTOTYPE-REF>
+                                                <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE"></TARGET-DATA-PROTOTYPE>
+                                                </AUTOSAR-VARIABLE-IREF>
+                                            </ACCESSED-VARIABLE>
+                                        </VARIABLE-ACCESS>
+                                    </DATA-RECEIVE-POINT-BY-ARGUMENTS>
+                                    <SERVER-CALL-POINTS>
+                                        <SYNCRONOUS-SERVER-SERVER-CALL-POINT>
+                                            <SHORT-NAME><SC_StartMotor></SHORT-NAME>
+                                            <OPERATION-IREF>
+                                                <CONTEXT-R-PORT-REF DEST="R-PORT-PROTOTYPE">/SWComponent/TemControlSWC/RP_StartMotor</CONTEXT-R-PORT-REF> 
+                                                <TARGET-REQUIRED_OPERATION-REF DEST="CLIENT-SERVER-OPERATION">/interfaces/I_StartMotor/StartMotor</TARGET-REQUIRED_OPERATION-REF
+                                            </OPERATION-IREF>
+                                        </SYNCRONOUS-SERVER-SERVER-CALL-POINT>
+                                        <SYNCRONOUS-SERVER-SERVER-CALL-POINT>
+                                            <SHORT-NAME><SC_StopMotor></SHORT-NAME>
+                                            <OPERATION-IREF>
+                                                <CONTEXT-R-PORT-REF DEST="R-PORT-PROTOTYPE">/SWComponent/TemControlSWC/RP_StopMotor</CONTEXT-R-PORT-REF> 
+                                                <TARGET-REQUIRED_OPERATION-REF DEST="CLIENT-SERVER-OPERATION">/interfaces/I_StopMotor/StopMotor</TARGET-REQUIRED_OPERATION-REF
+                                            </OPERATION-IREF>
+                                        </SYNCRONOUS-SERVER-SERVER-CALL-POINT>
+                                    </SERVER-CALL-POINTS>
+                                    <SYMBOLApplTemperatureControl></SYMBOL>
+                                </RUNNABLE-ENTITY>
+                            </RUNNABLES>
+                        </SWC-INTERNAL-BEHAVIOR>
+                    </INTERNAL-BEHAVIORS>
+                </APPLICATION-SW-COMPONENT-TYPE>
+            </ELEMENTS>
+        </AR-PACKAGE>
+    </AR-PACKAGES>
+</AUTOSAR>

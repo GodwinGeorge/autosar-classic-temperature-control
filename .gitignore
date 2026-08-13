@@ -1,0 +1,34 @@
+# Build outputs
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Generated files
+build/
+bin/
+obj/
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Local environment files
+.env
