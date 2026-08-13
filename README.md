@@ -1,10 +1,14 @@
-# AUTOSAR Classic Temperature Control Project
+# AUTOSAR Classic from scratch!
+
+You just need a notepad for everything!🙃
+
+#Temperature Control Project
 
 A compact AUTOSAR Classic layered project demonstrating a temperature-driven motor control system.
 
 ## Overview
 
-This repository is a learning-focused AUTOSAR example that models a control system where temperature is measured from a sensor, processed by the application layer, and used to control a cooling fan or motor behavior.
+This repository is a personal learning-focused AUTOSAR example that models a control system where temperature is measured from a sensor, processed by the application layer, and used to control a cooling fan or motor behavior.
 
 The design follows a layered AUTOSAR structure:
 
@@ -52,13 +56,13 @@ This is a simplified embedded control example intended to demonstrate AUTOSAR-st
 
 ## Notes
 
-This project is intended for educational and demonstrative purposes. It does not represent a complete production-ready AUTOSAR implementation or a full embedded toolchain setup.
+This project is intended for personal study purposes. It does not represent a complete production-ready AUTOSAR implementation or a full embedded toolchain setup.
 
 ## GitHub Repository Details
 
 Suggested values for publishing this project:
 
-- Repository name: `autosar-classic-temperature-control`
+- Repository name: `autosar-classic-from-scratch`
 - Description: `AUTOSAR Classic layered project for temperature-based motor control.`
 - Topics:
   - `autosar`
@@ -83,4 +87,4 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 
 Godwin George
 
-Prepared for academic and demonstration purposes.
+Prepared for personal studies!
